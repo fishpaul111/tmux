@@ -77,8 +77,3 @@ The two sessions share windows but choose the current window independently. For 
 - **Update:** Press **Prefix, Shift+u** and enter `all` or the displayed name of one plugin.
 - **Remove:** Delete the plugin declaration, run `reloadtmux`, then press **Prefix, Alt+u** to remove its files.
 - **Update the Neovim side of the navigator:** Run `:Lazy update vim-tmux-navigator` inside Neovim. TPM does not update Neovim plugins.
-
-### Task notifications
-
-On Linux, if `command -v notify-send` prints nothing, install the package that provides `notify-send` on the system running tmux (usually `libnotify` or `libnotify-bin`). On macOS, the plugin uses the built-in `osascript`.
-
