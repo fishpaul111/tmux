@@ -2,12 +2,6 @@
 
 The config is in [tmux.conf](./tmux.conf). In zsh, run `configtmux` to edit it and `reloadtmux` to apply changes without restarting the server. Outside zsh, reload with `tmux source-file ~/.config/tmux/tmux.conf`.
 
-## Appearance
-
-The built-in Lukin theme uses the [Neovim palette](../nvim/colors/lukin-palette.json): a charcoal status bar, cyan for the active window and pane border, and muted gray for inactive borders. No theme plugin is needed. The theme colors tmux itself, not the programs running inside its panes.
-
-The status bar shows the session name on the left, the window list in the center, and the clock on the right. [tmux-prefix-highlight](https://github.com/tmux-plugins/tmux-prefix-highlight) shows a cyan `PREFIX` badge beside the session name while tmux is waiting for a key after Ctrl+Space.
-
 ## Sessions, windows, and panes
 
 - **Session:** a project workspace that keeps running when you detach.
@@ -71,7 +65,7 @@ The two sessions share windows but choose the current window independently. For 
 
 ## Manage plugins
 
-[TPM](https://github.com/tmux-plugins/tpm) manages the tmux side of [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator), [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect), and Continuum. Keep Continuum last in the plugin list so other plugins don't overwrite its status-bar autosave hook.
+[TPM](https://github.com/tmux-plugins/tpm) manages the tmux plugins, including minimal-tmux-status. Keep Continuum last in the plugin list so the status-bar theme doesn't overwrite its autosave hook.
 
 - **Add:** Run `configtmux`, add `set -g @plugin 'owner/repo'` above the final TPM `run` line, save, and run `reloadtmux`. Then press **Prefix, Shift+i** to install it.
 - **Update:** Press **Prefix, Shift+u** and enter `all` or the displayed name of one plugin.
