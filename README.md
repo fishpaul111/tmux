@@ -1,6 +1,33 @@
 # tmux workflow
 
-The config is in [tmux.conf](./tmux.conf). In zsh, run `configtmux` to edit it and `reloadtmux` to apply changes without restarting the server. Outside zsh, reload with `tmux source-file ~/.config/tmux/tmux.conf`.
+## Installation and upgrades
+
+Use a current stable tmux for fzf's native floating pickers. On Ubuntu 22.04,
+the distribution package is older; tmux 3.8a can be built from the
+[official release](https://github.com/tmux/tmux/releases/tag/3.8a) and installed
+under `~/.local` without replacing the distribution package:
+
+```sh
+sudo apt-get install build-essential pkg-config libevent-dev libncurses-dev bison
+curl -fLO https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz
+echo 'fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9  tmux-3.8a.tar.gz' | sha256sum -c -
+```
+
+Only after the checksum passes, extract and build:
+
+```sh
+tar -xzf tmux-3.8a.tar.gz
+cd tmux-3.8a
+./configure --prefix="$HOME/.local"
+make -j2
+make install
+```
+
+Verify that `~/.local/bin` is in `PATH`. Restart the shell
+or run `rehash` after installation. `tmux -V` reports the binary version;
+`tmux display-message -p '#{version}'` reports the running server version.
+Upgrading the binary does not upgrade existing servers or their sessions.
+Save work and close old sessions normally before starting a replacement server.
 
 ## Sessions, windows, and panes
 
