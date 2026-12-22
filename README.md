@@ -51,7 +51,7 @@ Press and release **Ctrl+Space** before keys marked **Prefix**. If the prefix do
 | Prefix, `\|` or `-` | Split left/right or top/bottom in the active pane's working directory. |
 | Prefix, `e` | Equalize neighboring panes. |
 | Prefix, `q` | Close the active pane after confirmation. |
-| Prefix, `Alt+Shift+h/j/k/l` | Swap with the pane to the left/down/up/right. Focus follows the moved pane. |
+| Prefix, `Shift+h/k` or `Shift+j/l` | Swap the active pane backward or forward in pane order, wrapping at the ends. Focus follows the moved pane. |
 | `Ctrl+h/j/k/l` (no prefix) | Move between Neovim splits and tmux panes. |
 | Prefix, `Ctrl+l` | Send Ctrl+l to the shell to clear the screen. |
 | Prefix, `c` | Create a window. |
